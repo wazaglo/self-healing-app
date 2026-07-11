@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self-Healing App</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 48px;
+      max-width: 520px;
+      width: 90%;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #00d4aa;
+      color: #000;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+    .info {
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      text-align: left;
+      font-size: 13px;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .info-row:last-child { border-bottom: none; }
+    .label { color: rgba(255,255,255,0.4); }
+    .value { color: #00d4aa; font-weight: 500; }
+    .status-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #00d4aa;
+      margin-right: 6px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .actions { display: flex; gap: 12px; justify-content: center; }
+    .btn {
+      padding: 10px 24px;
+      border-radius: 10px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-primary { background: #00d4aa; color: #000; }
+    .btn-primary:hover { background: #00b894; }
+    .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; }
+    .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+    .footer { margin-top: 24px; font-size: 11px; color: rgba(255,255,255,0.3); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge"><span class="status-dot"></span>All Systems Operational</div>
+    <h1>Self-Healing App</h1>
+    <p class="subtitle">Deployed on AWS ECS Fargate with auto-scaling and self-healing</p>
+    <div class="info">
+      <div class="info-row">
+        <span class="label">Version</span>
+        <span class="value" id="version">v1.0</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Host</span>
+        <span class="value" id="host">--</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Region</span>
+        <span class="value">us-east-1</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Timestamp</span>
+        <span class="value" id="timestamp">--</span>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="/health">Health Check</a>
+      <a class="btn btn-secondary" href="/error">Trigger Error</a>
+    </div>
+    <div class="footer">Powered by ECS Fargate &middot; GitHub Actions &middot; CloudWatch</div>
+  </div>
+  <script>
+    fetch('/api/status')
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('version').textContent = d.message.replace('Self-Healing App ','');
+        document.getElementById('host').textContent = d.host;
+        document.getElementById('timestamp').textContent = new Date(d.timestamp).toLocaleString();
+      });
+  </script>
+</body>
+</html>
