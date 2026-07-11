@@ -140,6 +140,17 @@ The workflow `.github/workflows/deploy.yml` runs on every push to `main`:
 3. **Push** — Pushes to ECR with `$sha` and `latest` tags
 4. **Deploy** — Force-deploys ECS service with new image
 
+### Authentication (OIDC)
+
+AWS authentication uses **OpenID Connect (OIDC)** — no long-lived access keys. GitHub Actions requests a short-lived token from AWS via the `github-actions-oidc` IAM role. The role's trust policy locks access to only this repo (`wazaglo/self-healing-app`), and each workflow run gets temporary credentials that expire automatically.
+
+To replicate:
+1. Create an OIDC provider in IAM for `token.actions.githubusercontent.com`
+2. Create an IAM role with `AmazonEC2ContainerRegistryFullAccess` and `AmazonECS_FullAccess`
+3. Add a trust policy restricted to your repo (`repo:owner/name:*`)
+4. In the workflow, use `aws-actions/configure-aws-credentials@v5` with `role-to-assume`
+5. Add `permissions: id-token: write` to the workflow
+
 ## License
 
 MIT — see `LICENSE`
