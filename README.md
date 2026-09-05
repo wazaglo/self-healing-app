@@ -59,7 +59,7 @@ Open http://localhost:3000
 
 ### 2. Deploy (Automated)
 
-Push to `main` — GitHub Actions builds, pushes to ECR, and deploys to ECS automatically.
+Push to `main`. GitHub Actions builds, pushes to ECR, and deploys to ECS automatically.
 
 ```bash
 git add .
@@ -76,7 +76,7 @@ http://self-healing-alb-1439973358.us-east-1.elb.amazonaws.com
 ## Features
 
 ### Zero-Downtime Deployments
-ECS performs rolling updates — the ALB keeps serving traffic to healthy tasks while new ones spin up.
+ECS performs rolling updates, the ALB keeps serving traffic to healthy tasks while new ones spin up.
 
 ### Auto-Scaling
 CloudWatch alarms monitor CPU. When sustained above 70%, ECS adds tasks (up to 4). When below 30%, it scales back down to 1.
@@ -98,7 +98,7 @@ curl http://self-healing-alb-1439973358.us-east-1.elb.amazonaws.com/
 ```
 
 ### Test 2: Self-Healing
-1. Go to **ECS → Tasks** — note running tasks
+1. Go to **ECS → Tasks** - note running tasks
 2. **Stop** one task
 3. Watch ECS automatically replace it within 60 seconds
 
@@ -112,7 +112,7 @@ Watch CPU spike in CloudWatch and ECS add more tasks.
 ### Test 4: CI/CD Pipeline
 1. Edit `app.js` or `public/index.html`
 2. Commit and push to `main`
-3. Go to **GitHub → Actions** — watch build and deploy
+3. Go to **GitHub → Actions** - watch build and deploy
 4. Refresh the app to see changes
 
 ### Test 5: Error Alert
@@ -135,14 +135,14 @@ Check your email for the alarm notification.
 
 The workflow `.github/workflows/deploy.yml` runs on every push to `main`:
 
-1. **Test** — Runs `npm test`
-2. **Build** — Builds Docker image
-3. **Push** — Pushes to ECR with `$sha` and `latest` tags
-4. **Deploy** — Force-deploys ECS service with new image
+1. **Test** - Runs `npm test`
+2. **Build** - Builds Docker image
+3. **Push** - Pushes to ECR with `$sha` and `latest` tags
+4. **Deploy** - Force-deploys ECS service with new image
 
 ### Authentication (OIDC)
 
-AWS authentication uses **OpenID Connect (OIDC)** — no long-lived access keys. GitHub Actions requests a short-lived token from AWS via the `github-actions-oidc` IAM role. The role's trust policy locks access to only this repo (`wazaglo/self-healing-app`), and each workflow run gets temporary credentials that expire automatically.
+AWS authentication uses **OpenID Connect (OIDC)** - no long-lived access keys. GitHub Actions requests a short-lived token from AWS via the `github-actions-oidc` IAM role. The role's trust policy locks access to only this repo (`wazaglo/self-healing-app`), and each workflow run gets temporary credentials that expire automatically.
 
 To replicate:
 1. Create an OIDC provider in IAM for `token.actions.githubusercontent.com`
@@ -153,4 +153,4 @@ To replicate:
 
 ## License
 
-MIT — see `LICENSE`
+MIT, see `LICENSE`

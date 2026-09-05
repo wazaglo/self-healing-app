@@ -2,7 +2,7 @@
 
 ## App Returns 503 / 504
 
-**Cause:** ALB health checks failing — tasks not responding on port 3000.
+**Cause:** ALB health checks failing, tasks not responding on port 3000.
 
 **Fix:**
 ```bash
@@ -45,8 +45,8 @@ aws ecs describe-services \
 ```
 
 Common errors:
-- `CannotPullContainerError` — Image doesn't exist in ECR or wrong tag
-- `RESOURCE:CPU` — Insufficient CPU in the region/AZ
+- `CannotPullContainerError`. Image doesn't exist in ECR or wrong tag
+- `RESOURCE:CPU`. Insufficient CPU in the region/AZ
 
 ## CI/CD Pipeline Fails
 
